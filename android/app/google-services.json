@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "125140275293",
+    "project_id": "agri-sell-ffa9c",
+    "storage_bucket": "agri-sell-ffa9c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:125140275293:android:a71ca45bf9b76f74a8bdb4",
+        "android_client_info": {
+          "package_name": "com.example.agri_sell"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "125140275293-6dosmfkafgs1kgm11l4u1fc5ng2gvvb9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.agri_sell",
+            "certificate_hash": "9386153077d77de6a0c33dfa1941f0fe758b6ce6"
+          }
+        },
+        {
+          "client_id": "125140275293-aunn9gs3qov5mhb5b3uonks9vamg8u4h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6U1WrCGOlqRb-yM1QvNP5xkaOazWYleY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "125140275293-aunn9gs3qov5mhb5b3uonks9vamg8u4h.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "125140275293-9geg1md2tjd79bm5h5r13m7s71qr7tg3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.agriSell"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,4 @@
+{
+  "API_BASE_URL": "https://your-server-domain.com/api/v1",
+  "API_TIMEOUT_SECONDS": 20
+}

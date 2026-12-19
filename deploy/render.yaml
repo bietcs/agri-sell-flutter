@@ -1,0 +1,17 @@
+# Render Blueprint for AgriSell Flutter Web Frontend
+# For best cookie & CSRF security on Render, attach a custom domain or proxy /api/*
+# to your Go backend service so frontend and backend share the same origin.
+services:
+  - type: web
+    name: agrisell-web
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      # Option A (Recommended - same-origin proxy): internal/public Go service URL without /api/v1
+      - key: API_UPSTREAM
+        sync: false
+      # Option B (Separate origin): full API base URL e.g. https://agrisell-api.onrender.com/api/v1
+      - key: API_BASE_URL
+        sync: false

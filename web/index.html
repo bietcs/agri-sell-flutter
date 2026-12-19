@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="google-signin-client_id"
+          content="125140275293-aunn9gs3qov5mhb5b3uonks9vamg8u4h.apps.googleusercontent.com">
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Agri Sell - Farm Fresh. Delivered Fast.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Agri Sell">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Agri Sell</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts - Preconnect and load Inter & Outfit used by the app -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="app-logo.jpg" as="image">
+  <link rel="preload" href="config.js" as="script">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0B1120;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    #loading-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(180deg, #0B1120 0%, #172554 55%, #1E3A8A 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.28s ease-out;
+      will-change: opacity;
+    }
+
+    #loading-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #loading-logo {
+      width: 148px;
+      height: 148px;
+      border-radius: 28px;
+      object-fit: contain;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1.0); }
+      50%  { transform: scale(1.06); }
+      100% { transform: scale(1.0); }
+    }
+
+    #loading-brand {
+      margin-top: 24px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+    }
+
+    #loading-tagline {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #BAE6FD;
+      letter-spacing: 0.5px;
+    }
+
+    #loading-dots {
+      margin-top: 26px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background-color: #38BDF8;
+      border-radius: 50%;
+      animation: bounce 1.1s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1) { animation-delay: 0s; }
+    .dot:nth-child(2) { animation-delay: 0.18s; }
+    .dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50%       { transform: translateY(-10px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pre-Flutter loading screen — stays visible until Flutter renders its first frame -->
+  <div id="loading-screen" aria-label="Loading Agri Sell">
+    <img id="loading-logo" src="app-logo.jpg" alt="Agri Sell Logo" />
+    <div id="loading-brand">Agri Sell</div>
+    <div id="loading-tagline">Farm Fresh. Delivered Fast.</div>
+    <div id="loading-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <script>
+    // Hide the HTML splash screen only once Flutter renders its first page frame
+    window.addEventListener('flutter-first-frame', function () {
+      const screen = document.getElementById('loading-screen');
+      if (screen) {
+        screen.classList.add('fade-out');
+        setTimeout(() => screen.remove(), 300);
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
