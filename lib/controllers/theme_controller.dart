@@ -6,8 +6,8 @@ import 'package:agri_sell/services/theme_service.dart';
 class ThemeController extends GetxController {
   static const String _prefKey = 'is_dark_mode';
 
-  // Default to Light Mode with fresh light-green produce palette
-  var isDarkMode = false.obs;
+  // Default to Dark Mode
+  var isDarkMode = true.obs;
 
   @override
   void onInit() {
